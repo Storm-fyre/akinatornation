@@ -89,7 +89,10 @@ Is your country in Asia?
                                     YES:
                                         Is your country Hindu majority by population?
                                             YES:India
-                                            NO:China
+                                            NO:
+                                                Is your country a christian majority nation:
+                                                    YES:Russia
+                                                    NO:China
                                     NO:
                                         Is your country considered an island nation?
                                             YES:Japan
@@ -258,7 +261,10 @@ In geographical sense, is your country in the Americas or Europe?
                                                             NO:Moldova
                                                     NO:
                                                         Does your country have Black Sea coast?
-                                                            YES:Ukraine
+                                                            YES:
+                                                                Is your country nuclear armed?
+                                                                    YES:Russia
+                                                                    NO:Ukraine
                                                             NO:Albania
                             NO:
                                 Is your country in European Union(EU)?
@@ -337,6 +343,22 @@ In geographical sense, is your country in the Americas or Europe?
                                     YES:
                                         Does your country gain independence after 1975?
                                             YES:
+                                                Is your country geographically part of the Leeward Islands?
+                                                    YES:
+                                                        Does your country have a population under 70,000?
+                                                            YES:Saint Kitts and Nevis
+                                                            NO:Antigua and Barbuda
+                                                    NO:
+                                                        Has the country experienced a volcanic eruption in the 21st century (since 2000)?
+                                                            YES:Saint Vincent and the Grenadines
+                                                            NO:Saint Lucia
+                                            NO:
+                                                Does the country have a population over 1 million?
+                                                    YES:Jamaica
+                                                    NO:
+                                                        Is the country located entirely south of the Tropic of Cancer?
+                                                            YES:Grenada
+                                                            NO:Bahamas
                                     NO:
                                         Is your country population greater than one million?
                                             YES:
@@ -492,7 +514,10 @@ Is your country in Africa?
                                             NO:Cape Verde
                                     NO:
                                         Is Christianity the major religion in your nation?
-                                            YES:Equatorial Guinea
+                                            YES:
+                                                Is Spanish an official language of your country?
+                                                    YES:Equatorial Guinea
+                                                    NO:Guinea-Bissau
                                             NO:
                                                 Does your nation have a Atlantic Ocean coast:
                                                     YES:Angola
@@ -564,4 +589,5 @@ Is your country a monarchy?
                             NO:
                                 Is your country a single island as opposed to archipelago?
                                     YES:Nauru
+
                                     NO:Kiribati
