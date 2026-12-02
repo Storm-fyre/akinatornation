@@ -1,10 +1,10 @@
-// WorldWiz Verified Country Knowledge Base & Question Bank (Late 2026)
-// Auto-generated and verified: 195 countries (193 UN + Palestine + Vatican City), 150 questions.
+// Akinator Nation Verified Country Knowledge Base & Question Bank (Late 2026)
+// Auto-generated and verified: 195 countries (193 UN + Palestine + Vatican City), 151 questions.
 // Pure JSON payload assigned to window.WORLDWIZ_DATA so it works seamlessly on both GitHub Pages and local file://.
 window.WORLDWIZ_DATA = {
-  "version": "2026.1",
+  "version": "2026.2",
   "countryCount": 195,
-  "questionCount": 150,
+  "questionCount": 151,
   "questions": [
     {
       "id": "in_asia",
@@ -840,6 +840,17 @@ window.WORLDWIZ_DATA = {
         "type": "inArray",
         "field": "flagColors",
         "value": "yellow"
+      }
+    },
+    {
+      "id": "flag_orange",
+      "text": "Does your country's flag contain the color orange (or saffron)?",
+      "category": "visual",
+      "tier": "medium",
+      "rule": {
+        "type": "inArray",
+        "field": "flagColors",
+        "value": "orange"
       }
     },
     {
@@ -1841,9 +1852,7 @@ window.WORLDWIZ_DATA = {
         "top_10_area",
         "sahara"
       ],
-      "amb": [
-        "lang_french"
-      ]
+      "amb": []
     },
     {
       "id": "andorra",
@@ -1891,9 +1900,7 @@ window.WORLDWIZ_DATA = {
         "no_standing_army"
       ],
       "amb": [
-        "monarchy",
-        "lang_spanish",
-        "lang_french"
+        "monarchy"
       ]
     },
     {
@@ -2100,7 +2107,8 @@ window.WORLDWIZ_DATA = {
       "religion": "christian",
       "flagColors": [
         "red",
-        "blue"
+        "blue",
+        "orange"
       ],
       "flagSymbols": [
         "horizontal_stripes"
@@ -2111,8 +2119,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "in_asia",
-        "in_europe",
-        "flag_yellow"
+        "in_europe"
       ]
     },
     {
@@ -2377,10 +2384,8 @@ window.WORLDWIZ_DATA = {
         "arabian_peninsula"
       ],
       "amb": [
-        "borders_none",
         "coast_indian",
-        "former_british",
-        "single_island"
+        "former_british"
       ]
     },
     {
@@ -2420,15 +2425,14 @@ window.WORLDWIZ_DATA = {
         "green",
         "red"
       ],
-      "flagSymbols": [],
+      "flagSymbols": [
+        "sun"
+      ],
       "traits": [
         "former_british",
         "top_10_pop"
       ],
-      "amb": [
-        "flag_sun",
-        "lang_english"
-      ]
+      "amb": []
     },
     {
       "id": "barbados",
@@ -2580,8 +2584,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "lang_german",
-        "coast_atlantic",
-        "rel_christian"
+        "coast_atlantic"
       ]
     },
     {
@@ -2723,7 +2726,8 @@ window.WORLDWIZ_DATA = {
       "religion": "buddhist",
       "flagColors": [
         "yellow",
-        "white"
+        "white",
+        "orange"
       ],
       "flagSymbols": [
         "animal"
@@ -2731,9 +2735,7 @@ window.WORLDWIZ_DATA = {
       "traits": [
         "himalayas"
       ],
-      "amb": [
-        "flag_red"
-      ]
+      "amb": []
     },
     {
       "id": "bolivia",
@@ -3003,8 +3005,7 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "island_nation",
         "coast_pacific",
-        "flag_crescent",
-        "lang_english"
+        "flag_crescent"
       ]
     },
     {
@@ -3213,8 +3214,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "coast_pacific",
-        "former_communist_eu",
-        "lang_french"
+        "former_communist_eu"
       ]
     },
     {
@@ -3277,8 +3277,7 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "in_west_africa",
         "former_french",
-        "former_british",
-        "southern_hemi"
+        "former_british"
       ]
     },
     {
@@ -3339,8 +3338,7 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "monarchy",
         "borders_1",
-        "former_french",
-        "rel_christian"
+        "former_french"
       ]
     },
     {
@@ -3882,13 +3880,10 @@ window.WORLDWIZ_DATA = {
       "traits": [
         "former_spanish",
         "one_party",
-        "former_communist_eu"
-      ],
-      "amb": [
-        "borders_none",
-        "borders_1",
+        "former_communist_eu",
         "single_island"
-      ]
+      ],
+      "amb": []
     },
     {
       "id": "cyprus",
@@ -3930,8 +3925,8 @@ window.WORLDWIZ_DATA = {
       "religion": "christian",
       "flagColors": [
         "white",
-        "yellow",
-        "green"
+        "green",
+        "orange"
       ],
       "flagSymbols": [],
       "traits": [
@@ -3942,7 +3937,6 @@ window.WORLDWIZ_DATA = {
         "in_europe",
         "in_asia",
         "in_middle_east",
-        "lang_english",
         "flag_yellow"
       ]
     },
@@ -4052,8 +4046,7 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "landlocked",
         "in_southern_africa",
-        "has_nile",
-        "top_10_pop"
+        "has_nile"
       ]
     },
     {
@@ -4100,8 +4093,7 @@ window.WORLDWIZ_DATA = {
       "traits": [],
       "amb": [
         "borders_1",
-        "coast_atlantic",
-        "rel_christian"
+        "coast_atlantic"
       ]
     },
     {
@@ -4378,7 +4370,8 @@ window.WORLDWIZ_DATA = {
       "flag": "🇪🇬",
       "regionLabel": "North Africa / Middle East",
       "continents": [
-        "africa"
+        "africa",
+        "asia"
       ],
       "ambContinents": [
         "asia"
@@ -4428,8 +4421,7 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "in_asia",
         "former_british",
-        "coast_indian",
-        "top_10_pop"
+        "coast_indian"
       ]
     },
     {
@@ -4499,7 +4491,7 @@ window.WORLDWIZ_DATA = {
       ],
       "pop": 1.9,
       "area": 28051,
-      "hemi": "N",
+      "hemi": "B",
       "equator": false,
       "landlocked": false,
       "island": false,
@@ -4607,9 +4599,7 @@ window.WORLDWIZ_DATA = {
       "subregions": [
         "baltic"
       ],
-      "ambSubregions": [
-        "nordic"
-      ],
+      "ambSubregions": [],
       "pop": 1.37,
       "area": 45227,
       "hemi": "N",
@@ -4646,7 +4636,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_christian",
-        "in_nordic",
         "coast_atlantic"
       ]
     },
@@ -4797,9 +4786,7 @@ window.WORLDWIZ_DATA = {
         "federation",
         "no_standing_army"
       ],
-      "amb": [
-        "southern_hemi"
-      ]
+      "amb": []
     },
     {
       "id": "fiji",
@@ -4813,9 +4800,7 @@ window.WORLDWIZ_DATA = {
       "subregions": [
         "melanesia"
       ],
-      "ambSubregions": [
-        "polynesia"
-      ],
+      "ambSubregions": [],
       "pop": 0.937,
       "area": 18274,
       "hemi": "S",
@@ -4851,8 +4836,7 @@ window.WORLDWIZ_DATA = {
         "flag_yellow",
         "flag_green",
         "flag_animal",
-        "rel_christian",
-        "rel_hindu"
+        "rel_christian"
       ]
     },
     {
@@ -4903,8 +4887,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "scandinavian_peninsula",
-        "coast_atlantic",
-        "rel_christian"
+        "coast_atlantic"
       ]
     },
     {
@@ -5021,9 +5004,7 @@ window.WORLDWIZ_DATA = {
         "former_french",
         "gulf_of_guinea"
       ],
-      "amb": [
-        "in_commonwealth"
-      ]
+      "amb": []
     },
     {
       "id": "georgia",
@@ -5509,9 +5490,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_christian",
-        "rel_hindu",
-        "rel_muslim",
-        "southern_hemi"
+        "rel_muslim"
       ]
     },
     {
@@ -5756,7 +5735,8 @@ window.WORLDWIZ_DATA = {
       "flagColors": [
         "white",
         "green",
-        "blue"
+        "blue",
+        "orange"
       ],
       "flagSymbols": [
         "horizontal_stripes"
@@ -5769,10 +5749,7 @@ window.WORLDWIZ_DATA = {
         "top_10_pop",
         "himalayas"
       ],
-      "amb": [
-        "flag_yellow",
-        "flag_red"
-      ]
+      "amb": []
     },
     {
       "id": "indonesia",
@@ -5931,7 +5908,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "arabian_peninsula",
-        "landlocked",
         "coast_indian",
         "former_british"
       ]
@@ -5973,7 +5949,8 @@ window.WORLDWIZ_DATA = {
       "religion": "christian",
       "flagColors": [
         "green",
-        "white"
+        "white",
+        "orange"
       ],
       "flagSymbols": [
         "vertical_stripes"
@@ -5981,9 +5958,7 @@ window.WORLDWIZ_DATA = {
       "traits": [
         "former_british"
       ],
-      "amb": [
-        "flag_yellow"
-      ]
+      "amb": []
     },
     {
       "id": "israel",
@@ -6029,12 +6004,12 @@ window.WORLDWIZ_DATA = {
         "stars"
       ],
       "traits": [
-        "dead_sea"
+        "dead_sea",
+        "nuclear_weapons"
       ],
       "amb": [
         "nuclear_weapons",
         "lang_arabic",
-        "lang_english",
         "coast_red_sea",
         "coast_indian",
         "former_british"
@@ -6137,7 +6112,8 @@ window.WORLDWIZ_DATA = {
       "religion": "muslim",
       "flagColors": [
         "white",
-        "green"
+        "green",
+        "orange"
       ],
       "flagSymbols": [
         "vertical_stripes"
@@ -6149,8 +6125,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_muslim",
-        "rel_christian",
-        "flag_yellow"
+        "rel_christian"
       ]
     },
     {
@@ -6246,8 +6221,7 @@ window.WORLDWIZ_DATA = {
         "volcanic_21c"
       ],
       "amb": [
-        "rel_buddhist",
-        "top_10_pop"
+        "rel_buddhist"
       ]
     },
     {
@@ -6301,7 +6275,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "arabian_peninsula",
-        "landlocked",
         "coast_red_sea",
         "coast_indian",
         "former_british"
@@ -6432,9 +6405,7 @@ window.WORLDWIZ_DATA = {
       "subregions": [
         "micronesia"
       ],
-      "ambSubregions": [
-        "polynesia"
-      ],
+      "ambSubregions": [],
       "pop": 0.138,
       "area": 811,
       "hemi": "B",
@@ -6618,9 +6589,7 @@ window.WORLDWIZ_DATA = {
         "former_communist_eu",
         "former_french"
       ],
-      "amb": [
-        "lang_french"
-      ]
+      "amb": []
     },
     {
       "id": "latvia",
@@ -6671,8 +6640,7 @@ window.WORLDWIZ_DATA = {
         "former_communist_eu"
       ],
       "amb": [
-        "coast_atlantic",
-        "rel_christian"
+        "coast_atlantic"
       ]
     },
     {
@@ -6720,7 +6688,6 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "rel_muslim",
         "rel_christian",
-        "lang_french",
         "former_french"
       ]
     },
@@ -7178,10 +7145,8 @@ window.WORLDWIZ_DATA = {
         "island_nation",
         "coast_pacific",
         "coast_indian",
-        "lang_english",
         "sultan_monarch",
         "multiple_capitals",
-        "southern_hemi",
         "borders_4_plus"
       ]
     },
@@ -7364,7 +7329,8 @@ window.WORLDWIZ_DATA = {
       "religion": "christian",
       "flagColors": [
         "blue",
-        "white"
+        "white",
+        "orange"
       ],
       "flagSymbols": [
         "stars"
@@ -7374,10 +7340,7 @@ window.WORLDWIZ_DATA = {
         "no_standing_army",
         "coral_atolls"
       ],
-      "amb": [
-        "flag_yellow",
-        "flag_sun"
-      ]
+      "amb": []
     },
     {
       "id": "mauritania",
@@ -7432,7 +7395,6 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "in_west_africa",
         "in_north_africa",
-        "lang_french",
         "borders_4_plus"
       ]
     },
@@ -7485,7 +7447,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "former_french",
-        "lang_french",
         "rel_hindu",
         "in_southern_africa"
       ]
@@ -7502,9 +7463,7 @@ window.WORLDWIZ_DATA = {
       "subregions": [
         "north_america"
       ],
-      "ambSubregions": [
-        "central_america"
-      ],
+      "ambSubregions": [],
       "pop": 131,
       "area": 1964375,
       "hemi": "N",
@@ -7801,7 +7760,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "borders_1",
-        "lang_french",
         "former_spanish"
       ]
     },
@@ -8018,7 +7976,6 @@ window.WORLDWIZ_DATA = {
         "former_british"
       ],
       "amb": [
-        "equator",
         "former_british"
       ]
     },
@@ -8170,8 +8127,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "monarchy",
-        "rel_christian",
-        "in_polynesia"
+        "rel_christian"
       ]
     },
     {
@@ -8224,7 +8180,8 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "flag_yellow",
         "flag_green",
-        "former_communist_eu"
+        "former_communist_eu",
+        "flag_orange"
       ]
     },
     {
@@ -8263,7 +8220,8 @@ window.WORLDWIZ_DATA = {
       "religion": "muslim",
       "flagColors": [
         "white",
-        "green"
+        "green",
+        "orange"
       ],
       "flagSymbols": [
         "horizontal_stripes",
@@ -8274,9 +8232,7 @@ window.WORLDWIZ_DATA = {
         "sahara"
       ],
       "amb": [
-        "lang_french",
-        "flag_yellow",
-        "flag_red"
+        "lang_french"
       ]
     },
     {
@@ -8479,9 +8435,7 @@ window.WORLDWIZ_DATA = {
       "traits": [
         "scandinavian_peninsula"
       ],
-      "amb": [
-        "rel_christian"
-      ]
+      "amb": []
     },
     {
       "id": "oman",
@@ -8630,8 +8584,7 @@ window.WORLDWIZ_DATA = {
         "no_standing_army"
       ],
       "amb": [
-        "flag_sun",
-        "southern_hemi"
+        "flag_sun"
       ]
     },
     {
@@ -8681,7 +8634,6 @@ window.WORLDWIZ_DATA = {
         "dead_sea"
       ],
       "amb": [
-        "landlocked",
         "has_dead_sea",
         "former_british"
       ]
@@ -8947,9 +8899,7 @@ window.WORLDWIZ_DATA = {
         "former_spanish",
         "volcanic_21c"
       ],
-      "amb": [
-        "lang_spanish"
-      ]
+      "amb": []
     },
     {
       "id": "poland",
@@ -9955,12 +9905,9 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_buddhist",
-        "borders_none",
-        "borders_1",
         "single_island",
         "coast_indian",
-        "coast_pacific",
-        "southern_hemi"
+        "coast_pacific"
       ]
     },
     {
@@ -10073,7 +10020,6 @@ window.WORLDWIZ_DATA = {
         "alps"
       ],
       "amb": [
-        "landlocked",
         "coast_med",
         "in_balkans",
         "flag_yellow",
@@ -10438,7 +10384,8 @@ window.WORLDWIZ_DATA = {
       "flagColors": [
         "yellow",
         "red",
-        "green"
+        "green",
+        "orange"
       ],
       "flagSymbols": [
         "animal"
@@ -10449,8 +10396,7 @@ window.WORLDWIZ_DATA = {
         "multiple_capitals"
       ],
       "amb": [
-        "flag_red",
-        "lang_english"
+        "flag_red"
       ]
     },
     {
@@ -10567,9 +10513,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_christian",
-        "rel_hindu",
-        "rel_muslim",
-        "southern_hemi"
+        "rel_muslim"
       ]
     },
     {
@@ -10618,8 +10562,7 @@ window.WORLDWIZ_DATA = {
         "hosted_olympics"
       ],
       "amb": [
-        "coast_atlantic",
-        "rel_christian"
+        "coast_atlantic"
       ]
     },
     {
@@ -10980,8 +10923,7 @@ window.WORLDWIZ_DATA = {
         "gulf_of_guinea"
       ],
       "amb": [
-        "rel_christian",
-        "in_commonwealth"
+        "rel_christian"
       ]
     },
     {
@@ -11076,7 +11018,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "rel_christian",
-        "rel_hindu",
         "former_spanish"
       ]
     },
@@ -11125,9 +11066,7 @@ window.WORLDWIZ_DATA = {
         "former_french",
         "sahara"
       ],
-      "amb": [
-        "lang_french"
-      ]
+      "amb": []
     },
     {
       "id": "turkey",
@@ -11571,7 +11510,6 @@ window.WORLDWIZ_DATA = {
         "tallest_peak_continent"
       ],
       "amb": [
-        "lang_spanish",
         "former_spanish"
       ]
     },
@@ -11881,8 +11819,7 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "coast_pacific",
-        "rel_buddhist",
-        "lang_french"
+        "rel_buddhist"
       ]
     },
     {
@@ -11980,7 +11917,8 @@ window.WORLDWIZ_DATA = {
       "flagColors": [
         "green",
         "red",
-        "black"
+        "black",
+        "orange"
       ],
       "flagSymbols": [
         "animal"
@@ -11991,7 +11929,6 @@ window.WORLDWIZ_DATA = {
       "amb": [
         "in_southern_africa",
         "in_east_africa",
-        "flag_yellow",
         "has_kalahari"
       ]
     },
@@ -12047,7 +11984,6 @@ window.WORLDWIZ_DATA = {
       ],
       "amb": [
         "in_east_africa",
-        "in_commonwealth",
         "has_kalahari"
       ]
     }

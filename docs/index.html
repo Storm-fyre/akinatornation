@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>WorldWiz — I Know Your Country</title>
+    <title>Akinator Nation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e6f4f1' stroke='%2399d5cb' stroke-width='2'/%3E%3Cg transform='translate(14,14) scale(1.5)' fill='none' stroke='%230f766e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/g%3E%3C/svg%3E">
     <style>
@@ -789,8 +789,7 @@
                         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                     </svg>
                 </div>
-                <div class="kicker">WorldWiz</div>
-                <h1 class="hero-title">I Know Your Country</h1>
+                <h1 class="hero-title">Akinator Nation</h1>
                 <p class="hero-sub">
                     Think of any country on Earth. Answer a few clues and watch me track it down.
                 </p>
@@ -918,7 +917,7 @@
         <!-- Error Screen -->
         <section id="error-screen" class="screen">
             <div class="card center">
-                <h2 style="margin-top:0; color:var(--rose);">Unable to load WorldWiz data</h2>
+                <h2 style="margin-top:0; color:var(--rose);">Unable to load Akinator Nation data</h2>
                 <p id="error-text" style="color:var(--ink-soft);"></p>
             </div>
         </section>
@@ -1263,20 +1262,22 @@
             };
 
             function getCountryBinaryAnswer(qi, ci) {
-                const v = mat[qi * C + ci];
-                if (v === 1) return { label: 'Yes', code: 1, borderline: false };
-                if (v === -1) return { label: 'No', code: -1, borderline: false };
                 const q = questions[qi];
                 const c = countries[ci];
-                if (q.rule.type === 'numGt' && NUMERIC_THRESHOLDS[q.id] !== undefined) {
-                    const isYes = c[q.rule.field] > NUMERIC_THRESHOLDS[q.id];
-                    return { label: isYes ? 'Yes' : 'No', code: isYes ? 1 : -1, borderline: true };
+                const borderline = mat[qi * C + ci] === 0;
+                const r = q.rule;
+                let isYes = false;
+                switch (r.type) {
+                    case 'bool':   isYes = !!c[r.field]; break;
+                    case 'eq':     isYes = c[r.field] === r.value; break;
+                    case 'inSet':  isYes = r.values.includes(c[r.field]); break;
+                    case 'inArray': isYes = (c[r.field] || []).includes(r.value); break;
+                    case 'lenEq':  isYes = (c[r.field] || []).length === r.value; break;
+                    case 'lenGte': isYes = (c[r.field] || []).length >= r.value; break;
+                    case 'numGt':  isYes = c[r.field] > (NUMERIC_THRESHOLDS[q.id] ?? r.maxAmb); break;
+                    case 'numLt':  isYes = c[r.field] < (NUMERIC_THRESHOLDS[q.id] ?? r.minAmb); break;
                 }
-                if (q.rule.type === 'numLt' && NUMERIC_THRESHOLDS[q.id] !== undefined) {
-                    const isYes = c[q.rule.field] < NUMERIC_THRESHOLDS[q.id];
-                    return { label: isYes ? 'Yes' : 'No', code: isYes ? 1 : -1, borderline: true };
-                }
-                return { label: 'Borderline', code: 0, borderline: true };
+                return { label: isYes ? 'Yes' : 'No', code: isYes ? 1 : -1, borderline };
             }
 
             // --- Contextual Note Builder for Clue Comparison ---
@@ -1425,11 +1426,9 @@
                     userBadge.textContent = `You: ${aMeta.label}`;
 
                     const truthBadge = document.createElement('span');
-                    const truthCls = truthInfo.code === 1
-                        ? 'b-truth-yes'
-                        : (truthInfo.code === -1 ? 'b-truth-no' : 'b-truth-amb');
+                    const truthCls = truthInfo.code === 1 ? 'b-truth-yes' : 'b-truth-no';
                     truthBadge.className = `badge-ans ${truthCls}`;
-                    truthBadge.textContent = truthInfo.borderline && truthInfo.code !== 0
+                    truthBadge.textContent = truthInfo.borderline
                         ? `${c.name}: ${truthInfo.label} (borderline)`
                         : `${c.name}: ${truthInfo.label}`;
 
@@ -1504,12 +1503,9 @@
                     const note = clueContextNote(q, c);
                     const row = document.createElement('div');
 
-                    let statusType, tagText, tagCls, dataLabel;
+                    let statusType, tagText, tagCls;
                     const binInfo = getCountryBinaryAnswer(item.qi, actualIdx);
-                    if (truth === 1) dataLabel = 'Yes';
-                    else if (truth === -1) dataLabel = 'No';
-                    else if (binInfo.code !== 0) dataLabel = `${binInfo.label} (borderline)`;
-                    else dataLabel = 'Borderline / Either works';
+                    const dataLabel = binInfo.borderline ? `${binInfo.label} (borderline)` : binInfo.label;
 
                     if (item.answer === 'skip') {
                         skipped++;
@@ -1538,7 +1534,7 @@
                             tagText = 'Differed';
                             tagCls = 'cmp-tag-diff';
                             row.className = 'cmp-row cmp-diff';
-                            feedbackLines.push(`- Q: "${q.text}" | I answered: ${ANSWER_META[item.answer].label} | WorldWiz has: ${dataLabel}`);
+                            feedbackLines.push(`- Q: "${q.text}" | I answered: ${ANSWER_META[item.answer].label} | ${c.name}: ${dataLabel}`);
                         }
                     }
 
@@ -1557,8 +1553,8 @@
                     const detail = document.createElement('span');
                     const uLbl = ANSWER_META[item.answer].label;
                     detail.textContent = item.answer === 'skip'
-                        ? `WorldWiz data: ${dataLabel}`
-                        : `You: ${uLbl} · WorldWiz: ${dataLabel}`;
+                        ? `${c.name}: ${dataLabel}`
+                        : `You: ${uLbl} · ${c.name}: ${dataLabel}`;
                     metaDiv.appendChild(detail);
 
                     if (note) {
@@ -1584,7 +1580,7 @@
                 if (skipped > 0) parts.push(`${skipped} skipped`);
                 ui.compareSummary.textContent = parts.join(' · ');
 
-                const subj = encodeURIComponent(`WorldWiz Data Feedback: ${c.name}`);
+                const subj = encodeURIComponent(`Akinator Nation Data Feedback: ${c.name}`);
                 const body = encodeURIComponent(
                     `Country: ${c.name}\nGuessed instead: ${lastGuessedIdx >= 0 ? countries[lastGuessedIdx].name : 'N/A'}\n\nDiffering clues:\n` +
                     (feedbackLines.length ? feedbackLines.join('\n') : '(No strict mismatches — please describe what seemed off)')
