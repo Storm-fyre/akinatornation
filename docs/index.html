@@ -2,312 +2,1705 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Guess the Country Game</title>
+    <title>WorldWiz — I Know Your Country</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e6f4f1' stroke='%2399d5cb' stroke-width='2'/%3E%3Cg transform='translate(14,14) scale(1.5)' fill='none' stroke='%230f766e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/g%3E%3C/svg%3E">
     <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .screen { display: none; }
-        #home-screen { display: block; }
-        .btn-space { margin: 0 10px; }
-        .navigation-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 50px;
-        }
-        /* Custom styles for question text to make it less imposing */
-        #question-text {
-            font-size: 2rem; /* A bit smaller than default h2 for larger screens */
-        }
-        @media (max-width: 767.98px) { /* Applies to screens smaller than 768px (common mobile breakpoint) */
-            #question-text {
-                font-size: 1.5rem; /* Even smaller for mobile devices */
-            }
+        :root {
+            --bg-mist: #eef2f6;
+            --card-bg: #ffffff;
+            --border-soft: #e2e8f0;
+            --border-subtle: #f1f5f9;
+            --ink: #0f172a;
+            --ink-body: #1e293b;
+            --ink-soft: #475569;
+            --ink-muted: #64748b;
+            --ink-faint: #94a3b8;
+            --teal: #0f766e;
+            --teal-hover: #0d625b;
+            --teal-soft: #ecfaf7;
+            --teal-soft-hover: #d9f3ef;
+            --rose: #be4b5a;
+            --rose-hover: #a63d4c;
+            --rose-soft: #fdf1f3;
+            --rose-soft-hover: #fce2e6;
+            --slate-btn: #f1f5f9;
+            --slate-btn-hover: #e2e8f0;
+            --amber-bg: #fef7e6;
+            --amber-border: #f3d79b;
+            --amber-ink: #9a5b13;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
         }
 
-        /* Custom margin for the large gap */
-        .mb-extra-large {
-            margin-bottom: 10rem !important; /* Approximately 10 times the default mt-3/mt-4 */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--sans);
+            color: var(--ink-body);
+            background: var(--bg-mist);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeLift 0.22s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeLift {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow:
+                0 12px 32px rgba(15, 23, 42, 0.06),
+                0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* Home Screen */
+        .globe-badge {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #e6f4f1;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kicker {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            margin: 12px auto 28px;
+            max-width: 390px;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+
+        /* Clean Flat Buttons */
+        .btn {
+            font-family: var(--sans);
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            font-size: 0.96rem;
+            color: #ffffff;
+            background: var(--ink);
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+        }
+
+        .contact-line {
+            margin: 28px 0 0;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+        }
+
+        .contact-line a {
+            color: var(--ink-muted);
+            text-decoration: none;
+        }
+
+        .contact-line a:hover {
+            color: var(--teal);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* Game Header & Progress */
+        .game-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+        }
+
+        .q-counter {
+            font-weight: 500;
+            color: var(--ink-muted);
+        }
+
+        .cat-label {
+            font-weight: 600;
+            color: var(--teal);
+        }
+
+        .signal-track {
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--border-soft);
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .signal-fill {
+            height: 100%;
+            width: 6%;
+            border-radius: 999px;
+            background: var(--teal);
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .signal-text {
+            display: block;
+            min-height: 18px;
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            text-align: right;
+            margin-bottom: 14px;
+        }
+
+        .signal-text.rethink {
+            color: var(--amber-ink);
+            font-weight: 600;
+        }
+
+        #question-text {
+            margin: 6px 0 28px;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.48;
+            color: var(--ink-body);
+            padding: 0 6px;
+        }
+
+        .q-swap {
+            animation: qFade 0.18s ease-out;
+        }
+
+        @keyframes qFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 5-Button Calm Nordic Answer Pad */
+        .answer-grid-primary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .answer-grid-soft {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .btn-yes {
+            padding: 12px 16px;
+            font-size: 0.96rem;
+            color: #ffffff;
+            background: var(--teal);
+        }
+        .btn-yes:hover { background: var(--teal-hover); }
+
+        .btn-no {
+            padding: 12px 16px;
+            font-size: 0.96rem;
+            color: #ffffff;
+            background: var(--rose);
+        }
+        .btn-no:hover { background: var(--rose-hover); }
+
+        .btn-prob-yes {
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            color: var(--teal);
+            background: var(--teal-soft);
+        }
+        .btn-prob-yes:hover { background: var(--teal-soft-hover); }
+
+        .btn-prob-no {
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            color: var(--rose);
+            background: var(--rose-soft);
+        }
+        .btn-prob-no:hover { background: var(--rose-soft-hover); }
+
+        .skip-slot {
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-skip {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            background: var(--slate-btn);
+        }
+        .btn-skip:hover { background: var(--slate-btn-hover); color: var(--ink); }
+
+        .must-answer-hint {
+            display: none;
+            width: 100%;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--amber-ink);
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink-soft);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+        .btn-ghost:hover {
+            background: var(--slate-btn);
+            color: var(--ink);
+        }
+
+        /* Real Country Flag Frame */
+        .flag-frame {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 108px;
+            min-height: 70px;
+            padding: 6px;
+            margin-bottom: 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .flag-img {
+            display: block;
+            max-width: 128px;
+            max-height: 82px;
+            width: auto;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .flag-fallback {
+            display: none;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--teal);
+            padding: 10px 20px;
+        }
+
+        /* Result Screen */
+        .reveal-country {
+            margin: 0;
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .reveal-region {
+            margin: 6px 0 14px;
+            font-size: 0.94rem;
+            color: var(--ink-muted);
+        }
+
+        .stats-pill {
+            display: inline-block;
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--teal);
+            background: var(--teal-soft);
+            margin-bottom: 22px;
+        }
+
+        .confirm-block {
+            padding: 16px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+            margin-bottom: 18px;
+        }
+
+        .confirm-prompt {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink-body);
+            margin-bottom: 12px;
+        }
+
+        .confirm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .celebrate-box {
+            display: none;
+            padding: 18px 16px;
+            border-radius: 14px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            margin-bottom: 16px;
+        }
+
+        .celebrate-msg {
+            font-weight: 600;
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+
+        .wrong-options-box {
+            display: none;
+            padding: 16px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .wrong-start-over {
+            display: inline-block;
+            margin-top: 12px;
+            background: none;
+            border: none;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .wrong-start-over:hover { color: var(--ink); }
+
+        .wrong-options-title {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+
+        .wrong-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .wrong-actions .btn-primary {
+            padding: 10px 18px;
+            font-size: 0.88rem;
+        }
+
+        .btn-outline {
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            color: var(--ink-body);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-outline:hover { background: var(--slate-btn); }
+
+        /* Searchable Country Picker */
+        .picker-box {
+            display: none;
+            margin-top: 14px;
+            text-align: left;
+        }
+
+        .picker-input {
+            width: 100%;
+            padding: 10px 13px;
+            font-family: var(--sans);
+            font-size: 0.92rem;
+            color: var(--ink);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 8px;
+        }
+        .picker-input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+
+        .picker-list {
+            max-height: 210px;
+            overflow-y: auto;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .picker-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--sans);
+        }
+        .picker-item:last-child { border-bottom: none; }
+        .picker-item:hover { background: #f8fafc; }
+
+        .picker-mini-flag {
+            width: 24px;
+            height: 17px;
+            object-fit: cover;
+            border-radius: 3px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            flex-shrink: 0;
+        }
+
+        .picker-item-name {
+            font-weight: 500;
+            font-size: 0.88rem;
+            color: var(--ink);
+        }
+
+        .picker-item-region {
+            margin-left: auto;
+            font-size: 0.76rem;
+            color: var(--ink-faint);
+        }
+
+        .nav-row-center {
+            justify-content: center;
+        }
+
+        /* Clue Trail Drawer */
+        .trail-toggle {
+            background: none;
+            border: none;
+            color: var(--ink-muted);
+            font-family: var(--sans);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 8px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .trail-toggle:hover { color: var(--teal); }
+
+        .trail-box {
+            display: none;
+            margin-top: 12px;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 8px 10px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .trail-box.open { display: block; }
+
+        .trail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px 8px;
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: var(--ink-body);
+        }
+        .trail-item:last-child { border-bottom: none; }
+        .trail-item.trail-diff {
+            background: #fdf2f4;
+        }
+
+        .trail-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-ans {
+            flex-shrink: 0;
+            font-weight: 600;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .b-yes      { background: var(--teal-soft); color: var(--teal); }
+        .b-no       { background: var(--rose-soft); color: var(--rose); }
+        .b-prob-yes { background: #f0fdfa; color: #0f766e; border: 1px solid #cceee8; }
+        .b-prob-no  { background: #fff5f6; color: #be4b5a; border: 1px solid #f4cdd3; }
+        .b-skip     { background: var(--slate-btn); color: var(--ink-muted); }
+        .b-truth-yes { background: #e2f5f1; color: #0d5e57; border: 1px solid #bde5dd; }
+        .b-truth-no  { background: #fbe9ec; color: #9c3846; border: 1px solid #f1c6cd; }
+        .b-truth-amb { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+
+        /* Clue Comparison Screen */
+        .compare-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .compare-flag-wrap {
+            flex-shrink: 0;
+            padding: 4px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+        }
+
+        .compare-flag-img {
+            display: block;
+            width: 54px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .compare-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .compare-summary {
+            margin: 4px 0 0;
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .compare-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 340px;
+            overflow-y: auto;
+            margin: 16px 0 18px;
+            padding-right: 4px;
+            text-align: left;
+        }
+
+        .cmp-row {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            background: #f8fafc;
+            font-size: 0.84rem;
+        }
+
+        .cmp-row.cmp-diff {
+            background: #fdf2f4;
+            border-color: #f0c2c9;
+        }
+
+        .cmp-row.cmp-amb {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+        }
+
+        .cmp-row.cmp-match {
+            background: #f2fbf9;
+            border-color: #c5eae3;
+        }
+
+        .cmp-q {
+            font-weight: 500;
+            color: var(--ink-body);
+            margin-bottom: 5px;
+        }
+
+        .cmp-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+        }
+
+        .cmp-tag {
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 6px;
+        }
+        .cmp-tag-diff  { background: var(--rose); color: #fff; }
+        .cmp-tag-match { background: var(--teal); color: #fff; }
+        .cmp-tag-amb   { background: #d49b35; color: #fff; }
+        .cmp-tag-skip  { background: #94a3b8; color: #fff; }
+
+        .cmp-note {
+            color: var(--ink-muted);
+        }
+
+        .feedback-bar {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        .feedback-bar a {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* Clean Subtle Scrollbars */
+        .trail-box::-webkit-scrollbar,
+        .picker-list::-webkit-scrollbar,
+        .compare-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .trail-box::-webkit-scrollbar-track,
+        .picker-list::-webkit-scrollbar-track,
+        .compare-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .trail-box::-webkit-scrollbar-thumb,
+        .picker-list::-webkit-scrollbar-thumb,
+        .compare-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 520px) {
+            .card { padding: 26px 20px; border-radius: 18px; }
+            .hero-title { font-size: 1.65rem; }
+            #question-text { font-size: 1.16rem; min-height: 68px; }
+            .reveal-country { font-size: 1.65rem; }
+            .confirm-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="container mt-5">
-
-    <!-- Home Screen -->
-    <div id="home-screen" class="screen text-center">
-        <h1>Welcome to 'I Know Your Country'!</h1>
-        <!-- Increased gap below this paragraph -->
-        <p class="mt-3 mb-extra-large">Think of any country, and I will guess it by asking fewer than 9 yes/no questions.</p>
-        <div class="mt-4">
-            <button id="start-btn" class="btn btn-primary btn-lg">Start Game</button>
-        </div>
-        <!-- Creator contact added below the start button -->
-        <p class="mt-4">Creator contact: rakshann.t@gmail.com</p>
-    </div>
-
-    <!-- Game Screen -->
-    <div id="game-screen" class="screen">
-        <div class="card mt-4">
-            <div class="card-body position-relative">
-                <h2 id="question-text" class="card-title text-center mb-4"></h2>
-                <div class="text-center">
-                    <button id="yes-btn" class="btn btn-success btn-lg btn-space">YES</button>
-                    <button id="no-btn" class="btn btn-danger btn-lg btn-space">NO</button>
+<body>
+    <main class="app-shell">
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen active">
+            <div class="card center">
+                <div class="globe-badge" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
                 </div>
-                <div class="navigation-buttons">
-                    <!-- Buttons changed to btn-sm for smaller size -->
-                    <button id="game-back-btn" class="btn btn-secondary btn-sm">Back</button>
-                    <button id="game-restart-btn" class="btn btn-info btn-sm">Restart</button>
+                <div class="kicker">WorldWiz</div>
+                <h1 class="hero-title">I Know Your Country</h1>
+                <p class="hero-sub">
+                    Think of any country on Earth. Answer a few clues and watch me track it down.
+                </p>
+                <button id="start-btn" class="btn btn-primary" type="button">Start Game</button>
+                <p class="contact-line">
+                    Creator contact: <a href="mailto:rakshann.t@gmail.com">rakshann.t@gmail.com</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <div class="card">
+                <div class="game-meta">
+                    <span id="q-counter" class="q-counter">Clue 1</span>
+                    <span id="cat-badge" class="cat-label">Geography</span>
+                </div>
+
+                <div class="signal-track">
+                    <div id="signal-fill" class="signal-fill"></div>
+                </div>
+                <span id="signal-text" class="signal-text">Reading your first clue...</span>
+
+                <h2 id="question-text"></h2>
+
+                <div class="answer-grid-primary">
+                    <button id="yes-btn" class="btn btn-yes" type="button">Yes</button>
+                    <button id="no-btn" class="btn btn-no" type="button">No</button>
+                </div>
+
+                <div class="answer-grid-soft">
+                    <button id="prob-yes-btn" class="btn btn-prob-yes" type="button">Probably</button>
+                    <button id="prob-no-btn" class="btn btn-prob-no" type="button">Probably not</button>
+                </div>
+
+                <div class="skip-slot">
+                    <button id="skip-btn" class="btn btn-skip" type="button">Not sure</button>
+                    <div id="must-answer-hint" class="must-answer-hint">
+                        Key clue for the final contenders — pick Yes, No, or a hunch!
+                    </div>
+                </div>
+
+                <div class="nav-row nav-row-center">
+                    <button id="game-restart-btn" class="btn btn-ghost" type="button">Restart</button>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Result Screen -->
-    <div id="result-screen" class="screen text-center">
-        <h1>Your country is: <span id="country-name" class="text-primary"></span></h1>
-        <div class="navigation-buttons justify-content-center">
-            <!-- Buttons changed to btn-sm for smaller size -->
-            <button id="result-back-btn" class="btn btn-secondary btn-sm mx-2">Back</button>
-            <button id="result-restart-btn" class="btn btn-primary btn-sm mx-2">Restart</button>
-        </div>
-    </div>
-    
-    <!-- Loading/Error Indicator -->
-    <div id="loading-screen" class="screen text-center">
-        <h2 id="loading-text">Loading Game...</h2>
-    </div>
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="card center">
+                <div class="flag-frame">
+                    <img id="reveal-flag-img" class="flag-img" alt="Country flag">
+                    <span id="reveal-flag-fallback" class="flag-fallback"></span>
+                </div>
+                <div class="kicker">My Guess</div>
+                <h1 id="country-name" class="reveal-country"></h1>
+                <p id="country-region" class="reveal-region"></p>
+                <div id="reveal-stats" class="stats-pill"></div>
 
+                <!-- Confirmation -->
+                <div id="confirm-row" class="confirm-block">
+                    <div class="confirm-prompt">Did I nail your country?</div>
+                    <div class="confirm-grid">
+                        <button id="confirm-yes-btn" class="btn btn-yes" type="button" style="padding:10px 14px; font-size:0.9rem;">Yes, nailed it!</button>
+                        <button id="confirm-no-btn" class="btn btn-no" type="button" style="padding:10px 14px; font-size:0.9rem;">Nope, not it</button>
+                    </div>
+                </div>
 
+                <!-- Celebrated state -->
+                <div id="celebrate-box" class="celebrate-box">
+                    <div class="celebrate-msg">Mind read! Ready to try another country?</div>
+                    <button id="result-restart-btn" class="btn btn-primary" type="button" style="padding:10px 24px; font-size:0.92rem;">Play Again</button>
+                </div>
+
+                <!-- Wrong guess recovery -->
+                <div id="wrong-options-box" class="wrong-options-box">
+                    <div class="wrong-options-title">Want me to keep tracking it down, or compare our clues?</div>
+                    <div class="wrong-actions">
+                        <button id="keep-guessing-btn" class="btn btn-primary" type="button">Keep guessing</button>
+                        <button id="open-picker-btn" class="btn btn-outline" type="button">Reveal &amp; compare clues</button>
+                    </div>
+
+                    <div id="picker-box" class="picker-box">
+                        <input id="country-search" class="picker-input" type="text" placeholder="Type your country (e.g. South Korea)..." autocomplete="off">
+                        <div id="picker-list" class="picker-list"></div>
+                    </div>
+
+                    <button id="wrong-restart-btn" class="wrong-start-over" type="button">Start over</button>
+                </div>
+
+                <button id="trail-toggle-btn" class="trail-toggle" type="button">See how I figured it out</button>
+                <div id="trail-box" class="trail-box"></div>
+            </div>
+        </section>
+
+        <!-- Clue Comparison Diagnostic Screen -->
+        <section id="compare-screen" class="screen">
+            <div class="card">
+                <div class="compare-header">
+                    <div class="compare-flag-wrap">
+                        <img id="compare-flag-img" class="compare-flag-img" alt="Flag">
+                        <span id="compare-flag-fallback" class="flag-fallback" style="font-size:1rem; padding:6px 10px;"></span>
+                    </div>
+                    <div>
+                        <div class="kicker" style="margin-bottom:2px;">Clue Breakdown</div>
+                        <h2 id="compare-title" class="compare-title"></h2>
+                        <p id="compare-summary" class="compare-summary"></p>
+                    </div>
+                </div>
+
+                <div id="compare-list" class="compare-list"></div>
+
+                <div class="feedback-bar">
+                    Think one of our facts is off? <a id="feedback-link" href="mailto:rakshann.t@gmail.com">Report it to the creator</a>
+                </div>
+
+                <div class="nav-row">
+                    <button id="compare-back-btn" class="btn btn-ghost" type="button">← Back to Guess</button>
+                    <button id="compare-restart-btn" class="btn btn-primary" type="button" style="padding:9px 20px; font-size:0.88rem;">Play Again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Screen -->
+        <section id="error-screen" class="screen">
+            <div class="card center">
+                <h2 style="margin-top:0; color:var(--rose);">Unable to load WorldWiz data</h2>
+                <p id="error-text" style="color:var(--ink-soft);"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="countries.js"></script>
     <script>
-        // --- DOM Elements ---
-        const screens = { home: document.getElementById('home-screen'), game: document.getElementById('game-screen'), result: document.getElementById('result-screen'), loading: document.getElementById('loading-screen') };
-        const buttons = { start: document.getElementById('start-btn'), yes: document.getElementById('yes-btn'), no: document.getElementById('no-btn'), gameBack: document.getElementById('game-back-btn'), resultBack: document.getElementById('result-back-btn'), gameRestart: document.getElementById('game-restart-btn'), resultRestart: document.getElementById('result-restart-btn') };
-        const elements = { questionText: document.getElementById('question-text'), countryName: document.getElementById('country-name'), loadingText: document.getElementById('loading-text') };
+        (function () {
+            const CATEGORY_META = {
+                geography: 'Geography',
+                visual:    'Flags & Symbols',
+                culture:   'Culture & Language',
+                politics:  'Politics & History',
+                scale:     'Size & Scale',
+                iconic:    'Iconic Clues'
+            };
 
-        // --- Game State (Modified) ---
-        let allRoots = {}; // Object to hold all parsed root nodes (asia, americasEurope, africa, misc)
-        let currentTreeRoot = null; // The root node of the *current decision tree* being traversed (e.g., allRoots.asia)
-        let currentNode = null; // The current node *within* currentTreeRoot's tree
-        let rootAttemptSequence = []; // Array defining the specific order of root nodes to attempt for the current game
-        let currentRootAttemptIndex = 0; // Index into rootAttemptSequence
-        let history = []; // To track nodes for the 'Back' button
+            const ANSWER_META = {
+                yes:      { label: 'Yes',          cls: 'b-yes' },
+                no:       { label: 'No',           cls: 'b-no' },
+                prob_yes: { label: 'Probably',     cls: 'b-prob-yes' },
+                prob_no:  { label: 'Probably not', cls: 'b-prob-no' },
+                skip:     { label: 'Skipped',      cls: 'b-skip' }
+            };
 
-        // --- Core Logic ---
+            // Calibrated Bayes likelihood ratios
+            const LIKELIHOOD = {
+                yes:      { match: 1.0, amb: 0.88, miss: 0.05 },
+                no:       { match: 1.0, amb: 0.88, miss: 0.05 },
+                prob_yes: { match: 1.0, amb: 0.94, miss: 0.33 },
+                prob_no:  { match: 1.0, amb: 0.94, miss: 0.33 },
+                skip:     { match: 1.0, amb: 1.00, miss: 1.00 }
+            };
 
-        function parseTree(treeText) {
-            const lines = treeText.trim().split('\n');
-            if (lines.length === 0) return null;
-            const getDepth = (line) => (line.length - line.trimStart().length) / 4;
-            const root = { text: lines[0].trim(), yes: null, no: null };
-            const parentStack = [ { node: root, depth: 0 } ]; 
+            const screens = {
+                home:    document.getElementById('home-screen'),
+                game:    document.getElementById('game-screen'),
+                result:  document.getElementById('result-screen'),
+                compare: document.getElementById('compare-screen'),
+                error:   document.getElementById('error-screen')
+            };
 
-            for (let i = 1; i < lines.length; i++) {
-                const line = lines[i];
-                if (!line.trim()) continue;
-                const depth = getDepth(line);
-                const text = line.trim();
+            const ui = {
+                qCounter:            document.getElementById('q-counter'),
+                catBadge:            document.getElementById('cat-badge'),
+                signalText:          document.getElementById('signal-text'),
+                signalFill:          document.getElementById('signal-fill'),
+                questionText:        document.getElementById('question-text'),
+                skipBtn:             document.getElementById('skip-btn'),
+                mustAnswerHint:      document.getElementById('must-answer-hint'),
+                revealFlagImg:       document.getElementById('reveal-flag-img'),
+                revealFlagFallback:  document.getElementById('reveal-flag-fallback'),
+                countryName:         document.getElementById('country-name'),
+                countryRegion:       document.getElementById('country-region'),
+                revealStats:         document.getElementById('reveal-stats'),
+                confirmRow:          document.getElementById('confirm-row'),
+                celebrateBox:        document.getElementById('celebrate-box'),
+                wrongOptionsBox:     document.getElementById('wrong-options-box'),
+                keepGuessingBtn:     document.getElementById('keep-guessing-btn'),
+                pickerBox:           document.getElementById('picker-box'),
+                countrySearch:       document.getElementById('country-search'),
+                pickerList:          document.getElementById('picker-list'),
+                trailToggleBtn:      document.getElementById('trail-toggle-btn'),
+                trailBox:            document.getElementById('trail-box'),
+                compareFlagImg:      document.getElementById('compare-flag-img'),
+                compareFlagFallback: document.getElementById('compare-flag-fallback'),
+                compareTitle:        document.getElementById('compare-title'),
+                compareSummary:      document.getElementById('compare-summary'),
+                compareList:         document.getElementById('compare-list'),
+                feedbackLink:        document.getElementById('feedback-link'),
+                errorText:           document.getElementById('error-text')
+            };
 
-                while (parentStack.length > 0 && parentStack[parentStack.length - 1].depth >= depth) {
-                    parentStack.pop();
-                }
-
-                const parent = parentStack[parentStack.length - 1].node;
-                let newNode = null;
-
-                if (text.startsWith("YES:")) {
-                    const content = text.substring(4).trim();
-                    if (content) {
-                        parent.yes = { text: content, yes: null, no: null };
-                    } else {
-                        const nextLine = lines[i + 1];
-                        const nextText = nextLine.trim();
-                        newNode = { text: nextText, yes: null, no: null };
-                        parent.yes = newNode;
-                        i++;
-                    }
-                } else if (text.startsWith("NO:")) {
-                    const content = text.substring(3).trim();
-                    if (content) {
-                        parent.no = { text: content, yes: null, no: null };
-                    } else {
-                        const nextLine = lines[i + 1];
-                        const nextText = nextLine.trim();
-                        newNode = { text: nextText, yes: null, no: null };
-                        parent.no = newNode;
-                        i++;
-                    }
-                }
-
-                if (newNode) {
-                    parentStack.push({ node: newNode, depth: getDepth(lines[i]) });
-                }
+            function showScreen(name) {
+                Object.keys(screens).forEach(k => screens[k].classList.toggle('active', k === name));
             }
-            return root;
-        }
-        
-        function showScreen(screenName) {
-            Object.values(screens).forEach(s => s.style.display = 'none');
-            if (screens[screenName]) screens[screenName].style.display = 'block';
-        }
 
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-        }
-        
-        function startGame() {
-            history = []; // Clear history for a new game
-
-            // Determine the sequence of roots to attempt based on user's request
-            let initialTwoRoots = [allRoots.asia, allRoots.americasEurope];
-            shuffleArray(initialTwoRoots); // Randomly order Asia and Americas/Europe
-
-            rootAttemptSequence = [
-                initialTwoRoots[0], // First randomly chosen of the initial two
-                initialTwoRoots[1], // The other of the initial two
-                allRoots.africa,    // Then Africa
-                allRoots.misc       // Finally, the miscellaneous tree as the last resort
-            ];
-            
-            currentRootAttemptIndex = 0;
-            currentTreeRoot = rootAttemptSequence[currentRootAttemptIndex]; // Set the first root to try
-            currentNode = currentTreeRoot; // Start traversal from this root's question
-            
-            displayCurrentNode();
-        }
-
-        function displayCurrentNode() {
-            if (!currentNode) {
-                showResult("Something went wrong! Let's restart.");
+            const DATA = window.WORLDWIZ_DATA;
+            if (!DATA || !Array.isArray(DATA.countries) || !Array.isArray(DATA.questions)) {
+                ui.errorText.textContent = 'countries.js could not be loaded. Make sure countries.js is in the same folder as index.html.';
+                showScreen('error');
                 return;
             }
-            if (!currentNode.yes && !currentNode.no) { // It's a leaf node (a country guess)
-                showResult(currentNode.text);
-            } else { // It's a question node
-                elements.questionText.textContent = currentNode.text;
+
+            const countries = DATA.countries;
+            const questions = DATA.questions;
+            const C = countries.length;
+            const Q = questions.length;
+            const MAX_ENTROPY = Math.log2(C);
+
+            // Derive exact 2-letter ISO code from regional indicator flag emoji
+            const isoCodes = countries.map(c => {
+                const pts = Array.from(c.flag).map(ch => ch.codePointAt(0));
+                if (pts.length === 2 && pts[0] >= 0x1F1E6 && pts[1] >= 0x1F1E6) {
+                    return String.fromCharCode(pts[0] - 0x1F1E6 + 97, pts[1] - 0x1F1E6 + 97);
+                }
+                return '';
+            });
+
+            function flagUrl(ci, width) {
+                const iso = isoCodes[ci];
+                return iso ? `https://flagcdn.com/w${width}/${iso}.png` : '';
+            }
+
+            function bindFlagImg(imgEl, fallbackEl, ci, width) {
+                const iso = isoCodes[ci];
+                fallbackEl.textContent = iso ? iso.toUpperCase() : '?';
+                fallbackEl.style.display = 'none';
+                imgEl.style.display = 'block';
+                imgEl.alt = `Flag of ${countries[ci].name}`;
+                imgEl.onerror = function () {
+                    imgEl.style.display = 'none';
+                    fallbackEl.style.display = 'inline-block';
+                };
+                imgEl.src = flagUrl(ci, width);
+            }
+
+            // Precompute Int8Array matrix: 1 = yes, -1 = no, 0 = ambiguous/buffered
+            function evalQuestion(q, c) {
+                if (c.amb && c.amb.includes(q.id)) return 0;
+                const r = q.rule;
+                let res;
+                switch (r.type) {
+                    case 'bool':   res = !!c[r.field]; break;
+                    case 'eq':     res = c[r.field] === r.value; break;
+                    case 'inSet':  res = r.values.includes(c[r.field]); break;
+                    case 'inArray':
+                        if (r.field === 'continents' && c.ambContinents && c.ambContinents.includes(r.value)) return 0;
+                        if (r.field === 'subregions' && c.ambSubregions && c.ambSubregions.includes(r.value)) return 0;
+                        res = (c[r.field] || []).includes(r.value);
+                        break;
+                    case 'lenEq':  res = (c[r.field] || []).length === r.value; break;
+                    case 'lenGte': res = (c[r.field] || []).length >= r.value; break;
+                    case 'numGt': {
+                        const v = c[r.field];
+                        if (v >= r.minAmb && v <= r.maxAmb) return 0;
+                        res = v > r.maxAmb;
+                        break;
+                    }
+                    case 'numLt': {
+                        const v = c[r.field];
+                        if (v >= r.minAmb && v <= r.maxAmb) return 0;
+                        res = v < r.minAmb;
+                        break;
+                    }
+                    default: res = false;
+                }
+                return res ? 1 : -1;
+            }
+
+            const mat = new Int8Array(Q * C);
+            for (let qi = 0; qi < Q; qi++) {
+                const base = qi * C;
+                for (let ci = 0; ci < C; ci++) {
+                    mat[base + ci] = evalQuestion(questions[qi], countries[ci]);
+                }
+            }
+
+            // --- Bayesian Math Helpers ---
+            function entropyOf(weights) {
+                let h = 0;
+                for (let i = 0; i < C; i++) {
+                    const p = weights[i];
+                    if (p > 1e-12) h -= p * Math.log(p);
+                }
+                return h * Math.LOG2E;
+            }
+
+            function getTopTwo(weights, excluded) {
+                let i1 = -1, p1 = -1, i2 = -1, p2 = -1;
+                for (let i = 0; i < C; i++) {
+                    if (excluded[i]) continue;
+                    const p = weights[i];
+                    if (p > p1) { i2 = i1; p2 = p1; i1 = i; p1 = p; }
+                    else if (p > p2) { i2 = i; p2 = p; }
+                }
+                return { i1, p1, i2, p2 };
+            }
+
+            function updateWeights(weights, excluded, qi, answer) {
+                if (answer === 'skip') return new Float64Array(weights);
+                const next = new Float64Array(C);
+                const L = LIKELIHOOD[answer];
+                const want = (answer === 'yes' || answer === 'prob_yes') ? 1 : -1;
+                const base = qi * C;
+                let sum = 0;
+                for (let ci = 0; ci < C; ci++) {
+                    if (excluded[ci]) continue;
+                    const v = mat[base + ci];
+                    const mult = v === want ? L.match : (v === 0 ? L.amb : L.miss);
+                    const w = weights[ci] * mult;
+                    next[ci] = w;
+                    sum += w;
+                }
+                if (sum > 0) {
+                    for (let ci = 0; ci < C; ci++) next[ci] /= sum;
+                }
+                return next;
+            }
+
+            function shouldGuess(s) {
+                const { p1, p2 } = getTopTwo(s.weights, s.excluded);
+                if (p1 >= 0.88 && (p2 <= 1e-12 || p1 / p2 >= 14)) return true;
+                if (s.turnsSinceGuess >= 20 && p1 >= 0.55) return true;
+                return false;
+            }
+
+            function pickNextQuestion(s) {
+                const active = [];
+                for (let ci = 0; ci < C; ci++) {
+                    if (!s.excluded[ci] && s.weights[ci] > 1e-5) active.push(ci);
+                }
+                const A = active.length;
+                if (A <= 1) return -1;
+
+                let activeSum = 0;
+                for (let i = 0; i < A; i++) activeSum += s.weights[active[i]];
+                const curH = entropyOf(s.weights);
+                const holdContinents = s.turn < 2 && curH > 5.2;
+                const effCount = Math.pow(2, curH);
+
+                const scored = [];
+                const Ly = LIKELIHOOD.yes;
+
+                for (let qi = 0; qi < Q; qi++) {
+                    if (s.askedMask[qi]) continue;
+                    const base = qi * C;
+                    let zY = 0, zN = 0, pYRaw = 0, pNRaw = 0;
+                    for (let i = 0; i < A; i++) {
+                        const ci = active[i];
+                        const p = s.weights[ci] / activeSum;
+                        const v = mat[base + ci];
+                        if (v === 1) { pYRaw += p; zY += p * Ly.match; zN += p * Ly.miss; }
+                        else if (v === -1) { pNRaw += p; zY += p * Ly.miss; zN += p * Ly.match; }
+                        else { zY += p * Ly.amb; zN += p * Ly.amb; }
+                    }
+                    if (pYRaw < 0.002 || pNRaw < 0.002) continue;
+
+                    const pObsY = pYRaw * 0.95 + pNRaw * 0.05 + (1 - pYRaw - pNRaw) * 0.5;
+                    const pObsN = 1 - pObsY;
+
+                    let hY = 0, hN = 0;
+                    for (let i = 0; i < A; i++) {
+                        const ci = active[i];
+                        const p = s.weights[ci] / activeSum;
+                        const v = mat[base + ci];
+                        const wy = (p * (v === 1 ? Ly.match : (v === 0 ? Ly.amb : Ly.miss))) / zY;
+                        const wn = (p * (v === -1 ? Ly.match : (v === 0 ? Ly.amb : Ly.miss))) / zN;
+                        if (wy > 1e-12) hY -= wy * Math.log(wy);
+                        if (wn > 1e-12) hN -= wn * Math.log(wn);
+                    }
+
+                    const expH = (pObsY * hY + pObsN * hN) * Math.LOG2E;
+                    const gain = curH - expH;
+                    if (gain <= 0.005) continue;
+
+                    const q = questions[qi];
+                    let score = gain;
+                    if (holdContinents && q.noFunnelEarly) score *= 0.18;
+                    if (s.lastCat && q.category === s.lastCat && effCount > 4) score *= 0.72;
+                    const catSkips = s.skipsByCat[q.category] || 0;
+                    if (catSkips > 0 && effCount > 2.5) score *= Math.pow(0.58, catSkips);
+                    if (effCount <= 6 && q.category === 'iconic') score *= 1.12;
+
+                    scored.push({ qi, q, score });
+                }
+
+                if (scored.length === 0) return -1;
+                scored.sort((x, y) => y.score - x.score);
+                const best = scored[0].score;
+
+                let pool;
+                if (s.turn === 0) {
+                    const seenCats = {};
+                    pool = [];
+                    for (let i = 0; i < scored.length; i++) {
+                        const item = scored[i];
+                        if (item.q.noFunnelEarly) continue;
+                        if (item.score < best * 0.52) break;
+                        const cnt = seenCats[item.q.category] || 0;
+                        if (cnt < 2) {
+                            pool.push(item);
+                            seenCats[item.q.category] = cnt + 1;
+                        }
+                        if (pool.length >= 8) break;
+                    }
+                    if (pool.length === 0) pool = scored.slice(0, 5);
+                } else if (s.turn < 3 && curH > 4.2) {
+                    pool = scored.filter(x => x.score >= best * 0.84).slice(0, 4);
+                } else {
+                    return scored[0].qi;
+                }
+
+                const power = s.turn === 0 ? 1.5 : 3;
+                const wArr = pool.map(x => Math.pow(x.score, power));
+                const totalW = wArr.reduce((acc, w) => acc + w, 0);
+                let r = Math.random() * totalW;
+                for (let i = 0; i < pool.length; i++) {
+                    r -= wArr[i];
+                    if (r <= 0) return pool[i].qi;
+                }
+                return pool[0].qi;
+            }
+
+            function canSkipQuestion(s, qi) {
+                const { p1 } = getTopTwo(s.weights, s.excluded);
+                const plausible = [];
+                for (let ci = 0; ci < C; ci++) {
+                    if (!s.excluded[ci] && s.weights[ci] >= p1 * 0.04) plausible.push(ci);
+                }
+                if (plausible.length <= 1) return true;
+                const avail = [];
+                for (let k = 0; k < Q; k++) {
+                    if (!s.askedMask[k] && k !== qi) avail.push(k);
+                }
+                for (let i = 0; i < plausible.length; i++) {
+                    const a = plausible[i];
+                    for (let j = i + 1; j < plausible.length; j++) {
+                        const b = plausible[j];
+                        let sep = false;
+                        for (let k = 0; k < avail.length; k++) {
+                            const base = avail[k] * C;
+                            if (mat[base + a] * mat[base + b] === -1) { sep = true; break; }
+                        }
+                        if (!sep) return false;
+                    }
+                }
+                return true;
+            }
+
+            // Exact numeric cutoffs for revealing raw binary answers inside ambiguity buffers
+            const NUMERIC_THRESHOLDS = {
+                pop_gt_50m: 50,
+                pop_gt_15m: 15,
+                pop_gt_5m: 5,
+                pop_lt_1m: 1,
+                pop_lt_200k: 0.2,
+                area_gt_500k: 500000,
+                area_gt_100k: 100000,
+                area_lt_10k: 10000,
+                microstate: 1000
+            };
+
+            function getCountryBinaryAnswer(qi, ci) {
+                const v = mat[qi * C + ci];
+                if (v === 1) return { label: 'Yes', code: 1, borderline: false };
+                if (v === -1) return { label: 'No', code: -1, borderline: false };
+                const q = questions[qi];
+                const c = countries[ci];
+                if (q.rule.type === 'numGt' && NUMERIC_THRESHOLDS[q.id] !== undefined) {
+                    const isYes = c[q.rule.field] > NUMERIC_THRESHOLDS[q.id];
+                    return { label: isYes ? 'Yes' : 'No', code: isYes ? 1 : -1, borderline: true };
+                }
+                if (q.rule.type === 'numLt' && NUMERIC_THRESHOLDS[q.id] !== undefined) {
+                    const isYes = c[q.rule.field] < NUMERIC_THRESHOLDS[q.id];
+                    return { label: isYes ? 'Yes' : 'No', code: isYes ? 1 : -1, borderline: true };
+                }
+                return { label: 'Borderline', code: 0, borderline: true };
+            }
+
+            // --- Contextual Note Builder for Clue Comparison ---
+            function clueContextNote(q, c) {
+                const r = q.rule;
+                if (r.field === 'pop') {
+                    const pStr = c.pop >= 1 ? `~${c.pop.toFixed(1)}M` : `~${Math.round(c.pop * 1000).toLocaleString()}`;
+                    return `2026 est. pop: ${pStr}`;
+                }
+                if (r.field === 'area') return `Area: ${c.area.toLocaleString()} km²`;
+                if (r.field === 'continents' || r.field === 'subregions') return `Region: ${c.regionLabel}`;
+                if (r.field === 'drive') return c.drive === 'L' ? 'Drives on left' : 'Drives on right';
+                if (r.field === 'borders') return `${c.borders.length} land border${c.borders.length === 1 ? '' : 's'}`;
+                if (r.field === 'flagColors') return `Flag colors: ${c.flagColors.join(', ')}`;
+                if (r.field === 'monarchy') return c.monarchy ? 'Monarchy (head of state)' : 'Republic / non-monarchy';
+                if (r.field === 'religion' && c.religion) return `Primary religion profile: ${c.religion}`;
+                return '';
+            }
+
+            // --- State ---
+            let state = null;
+            let currentQIdx = -1;
+            let currentCanSkip = true;
+            let lastGuessedIdx = -1;
+
+            function createInitialState() {
+                return {
+                    weights: new Float64Array(C).fill(1 / C),
+                    excluded: new Uint8Array(C),
+                    askedMask: new Uint8Array(Q),
+                    skipsByCat: {},
+                    lastCat: null,
+                    turn: 0,
+                    turnsSinceGuess: 0,
+                    answeredCount: 0,
+                    skippedCount: 0,
+                    retries: 0,
+                    rethinking: false,
+                    trail: []
+                };
+            }
+
+            function getSignalMeta(s) {
+                const curH = entropyOf(s.weights);
+                const eff = Math.pow(2, curH);
+                const progress = 1 - curH / MAX_ENTROPY;
+                const pct = s.turn === 0 ? 6 : Math.max(8, Math.min(96, Math.round(progress * 96)));
+                if (s.rethinking) {
+                    return { pct, text: 'Hold on — rethinking my hunch...', rethink: true };
+                }
+                let text;
+                if (s.turn === 0) text = 'Reading your first clue...';
+                else if (eff > 65) text = 'Scanning the map...';
+                else if (eff > 22) text = 'Narrowing down the trail...';
+                else if (eff > 8) text = 'A few places are standing out...';
+                else if (eff > 3.2) text = 'I think I am onto you...';
+                else text = 'Almost locked in...';
+                return { pct, text, rethink: false };
+            }
+
+            function renderCurrentStep(forcedQIdx) {
+                if (typeof forcedQIdx !== 'number' && shouldGuess(state)) {
+                    const { i1 } = getTopTwo(state.weights, state.excluded);
+                    renderResult(i1);
+                    return;
+                }
+
+                const qi = (typeof forcedQIdx === 'number' && forcedQIdx >= 0)
+                    ? forcedQIdx
+                    : pickNextQuestion(state);
+
+                if (qi === -1) {
+                    const { i1 } = getTopTwo(state.weights, state.excluded);
+                    renderResult(i1 >= 0 ? i1 : 0);
+                    return;
+                }
+
+                currentQIdx = qi;
+                currentCanSkip = canSkipQuestion(state, qi);
+
+                const q = questions[qi];
+                const sig = getSignalMeta(state);
+
+                ui.qCounter.textContent = `Clue ${state.turn + 1}`;
+                ui.catBadge.textContent = CATEGORY_META[q.category] || 'Clue';
+                ui.signalFill.style.width = `${sig.pct}%`;
+                ui.signalText.textContent = sig.text;
+                ui.signalText.classList.toggle('rethink', sig.rethink);
+
+                ui.questionText.classList.remove('q-swap');
+                void ui.questionText.offsetWidth;
+                ui.questionText.textContent = q.text;
+                ui.questionText.classList.add('q-swap');
+
+                if (currentCanSkip) {
+                    ui.skipBtn.style.display = 'block';
+                    ui.mustAnswerHint.style.display = 'none';
+                } else {
+                    ui.skipBtn.style.display = 'none';
+                    ui.mustAnswerHint.style.display = 'block';
+                }
+
                 showScreen('game');
             }
-        }
-        
-        /**
-         * Handles the user's answer, with modified logic for switching between root trees.
-         */
-        function handleAnswer(answer) {
-            if (!currentNode) return;
-            
-            history.push(currentNode); // Always push the current node before moving to the next question
 
-            // Check if the current question being answered is the root question of the *current tree we are exploring*
-            let isAnsweringCurrentTreeRootQuestion = (currentNode === currentTreeRoot);
+            function renderResult(countryIdx) {
+                lastGuessedIdx = countryIdx;
+                const c = countries[countryIdx];
+                bindFlagImg(ui.revealFlagImg, ui.revealFlagFallback, countryIdx, 160);
+                ui.countryName.textContent = c.name;
+                ui.countryRegion.textContent = c.regionLabel;
 
-            let nextNode = (answer === 'YES') ? currentNode.yes : currentNode.no;
-            
-            if (nextNode) {
-                currentNode = nextNode; // Move deeper into the current tree
-            } else { // No direct path forward from this node (either a dead end or a specific 'NO' to a root)
-                if (answer === 'NO') {
-                    if (isAnsweringCurrentTreeRootQuestion) { // If player said NO to the *root question* of the current tree
-                        currentRootAttemptIndex++; // Try the next tree in the sequence
-                        if (currentRootAttemptIndex < rootAttemptSequence.length) {
-                            currentTreeRoot = rootAttemptSequence[currentRootAttemptIndex]; // Set the new current tree root
-                            currentNode = currentTreeRoot; // Start from the root question of this new tree
-                        } else {
-                            // This case should ideally not be hit if allRoots.misc is included as the last item
-                            // but as a safeguard, if somehow the sequence exhausts.
-                            showResult("I give up! I couldn't guess your country.");
-                            return;
-                        }
-                    } else { // Player said NO to a non-root question, and that specific branch path is exhausted
-                        showResult(`I'm lost! The path from "${currentNode.text}" seems incomplete.`);
-                        return;
+                const qWord = state.answeredCount === 1 ? 'clue' : 'clues';
+                const skipPart = state.skippedCount > 0 ? ` · ${state.skippedCount} skipped` : '';
+                ui.revealStats.textContent = `Guessed in ${state.answeredCount} ${qWord}${skipPart}`;
+
+                ui.confirmRow.style.display = 'block';
+                ui.celebrateBox.style.display = 'none';
+                ui.wrongOptionsBox.style.display = 'none';
+                ui.pickerBox.style.display = 'none';
+                ui.countrySearch.value = '';
+                ui.keepGuessingBtn.style.display = state.retries < 3 ? 'inline-flex' : 'none';
+
+                ui.trailBox.classList.remove('open');
+                ui.trailToggleBtn.textContent = 'See how I figured it out';
+                ui.trailBox.innerHTML = '';
+                state.trail.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    const truthInfo = getCountryBinaryAnswer(item.qi, countryIdx);
+                    const strictMat = mat[item.qi * C + countryIdx];
+                    const userYes = (item.answer === 'yes' || item.answer === 'prob_yes');
+                    const isDiff = item.answer !== 'skip' && strictMat !== 0 &&
+                        ((userYes && strictMat === -1) || (!userYes && strictMat === 1));
+
+                    row.className = isDiff ? 'trail-item trail-diff' : 'trail-item';
+
+                    const qSpan = document.createElement('span');
+                    qSpan.textContent = `${idx + 1}. ${item.text}`;
+
+                    const badges = document.createElement('div');
+                    badges.className = 'trail-badges';
+
+                    const aMeta = ANSWER_META[item.answer] || ANSWER_META.skip;
+                    const userBadge = document.createElement('span');
+                    userBadge.className = `badge-ans ${aMeta.cls}`;
+                    userBadge.textContent = `You: ${aMeta.label}`;
+
+                    const truthBadge = document.createElement('span');
+                    const truthCls = truthInfo.code === 1
+                        ? 'b-truth-yes'
+                        : (truthInfo.code === -1 ? 'b-truth-no' : 'b-truth-amb');
+                    truthBadge.className = `badge-ans ${truthCls}`;
+                    truthBadge.textContent = truthInfo.borderline && truthInfo.code !== 0
+                        ? `${c.name}: ${truthInfo.label} (borderline)`
+                        : `${c.name}: ${truthInfo.label}`;
+
+                    badges.appendChild(userBadge);
+                    badges.appendChild(truthBadge);
+                    row.appendChild(qSpan);
+                    row.appendChild(badges);
+                    ui.trailBox.appendChild(row);
+                });
+
+                showScreen('result');
+            }
+
+            function renderPickerList(query) {
+                const q = (query || '').trim().toLowerCase();
+                ui.pickerList.innerHTML = '';
+                const matches = [];
+                for (let ci = 0; ci < C; ci++) {
+                    const c = countries[ci];
+                    if (!q || c.name.toLowerCase().includes(q) || c.regionLabel.toLowerCase().includes(q)) {
+                        matches.push(ci);
                     }
-                } else { // Player said YES to a question, but the YES path is null (tree is malformed)
-                     showResult(`I thought it was ${currentNode.text}, but I seem to be wrong.`);
-                     return;
                 }
-            }
-            displayCurrentNode(); // Display the new question or the result
-        }
-
-        function goBack() {
-            if (history.length === 0) {
-                restartGame(); // If no history, go back to home screen
-                return;
-            }
-            currentNode = history.pop(); // Go back to the previous question
-            
-            // Re-evaluate currentTreeRoot and currentRootAttemptIndex based on the returned currentNode
-            for (let i = 0; i < rootAttemptSequence.length; i++) {
-                if (currentNode === rootAttemptSequence[i]) {
-                    currentTreeRoot = rootAttemptSequence[i];
-                    currentRootAttemptIndex = i;
-                    break;
+                const capped = matches.slice(0, 40);
+                if (capped.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.style.padding = '12px';
+                    empty.style.fontSize = '0.84rem';
+                    empty.style.color = 'var(--ink-muted)';
+                    empty.textContent = 'No matching countries found.';
+                    ui.pickerList.appendChild(empty);
+                    return;
                 }
+                capped.forEach(ci => {
+                    const c = countries[ci];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'picker-item';
+                    const img = document.createElement('img');
+                    img.className = 'picker-mini-flag';
+                    img.src = flagUrl(ci, 40);
+                    img.alt = '';
+                    img.onerror = function () { img.style.display = 'none'; };
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'picker-item-name';
+                    nameSpan.textContent = c.name;
+                    const regSpan = document.createElement('span');
+                    regSpan.className = 'picker-item-region';
+                    regSpan.textContent = c.regionLabel;
+                    btn.appendChild(img);
+                    btn.appendChild(nameSpan);
+                    btn.appendChild(regSpan);
+                    btn.addEventListener('click', () => renderCompare(ci));
+                    ui.pickerList.appendChild(btn);
+                });
             }
 
-            displayCurrentNode();
-        }
+            function renderCompare(actualIdx) {
+                const c = countries[actualIdx];
+                bindFlagImg(ui.compareFlagImg, ui.compareFlagFallback, actualIdx, 80);
+                ui.compareTitle.textContent = c.name;
+                ui.compareList.innerHTML = '';
 
-        function restartGame() {
-            history = [];
-            currentTreeRoot = null;
-            currentNode = null;
-            rootAttemptSequence = [];
-            currentRootAttemptIndex = 0;
-            showScreen('home');
-        }
+                let matched = 0, differed = 0, borderline = 0, skipped = 0;
+                const diffRows = [];
+                const otherRows = [];
+                const feedbackLines = [];
 
-        function showResult(country) {
-            elements.countryName.textContent = country;
-            showScreen('result');
-        }
-        
-        buttons.start.addEventListener('click', startGame);
-        buttons.yes.addEventListener('click', () => handleAnswer('YES'));
-        buttons.no.addEventListener('click', () => handleAnswer('NO'));
-        buttons.gameBack.addEventListener('click', goBack);
-        buttons.resultBack.addEventListener('click', goBack);
-        buttons.gameRestart.addEventListener('click', restartGame);
-        buttons.resultRestart.addEventListener('click', restartGame);
+                state.trail.forEach((item, idx) => {
+                    const q = questions[item.qi];
+                    const truth = mat[item.qi * C + actualIdx];
+                    const note = clueContextNote(q, c);
+                    const row = document.createElement('div');
 
-        /**
-         * Initializes the game by parsing all decision trees.
-         */
-        async function initializeGame() {
-            showScreen('loading');
-            try {
-                const response = await fetch('decision.txt');
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const text = await response.text();
-                const treeTexts = text.split('---TREE---').filter(t => t.trim());
-                if (treeTexts.length < 4) throw new Error("The data file must contain at least 4 trees.");
+                    let statusType, tagText, tagCls, dataLabel;
+                    const binInfo = getCountryBinaryAnswer(item.qi, actualIdx);
+                    if (truth === 1) dataLabel = 'Yes';
+                    else if (truth === -1) dataLabel = 'No';
+                    else if (binInfo.code !== 0) dataLabel = `${binInfo.label} (borderline)`;
+                    else dataLabel = 'Borderline / Either works';
 
-                // Parse and assign to specific root variables
-                allRoots.asia = parseTree(treeTexts[0]);
-                allRoots.americasEurope = parseTree(treeTexts[1]);
-                allRoots.africa = parseTree(treeTexts[2]);
-                allRoots.misc = parseTree(treeTexts[3]); // The last one is the fallback/monarchy tree
+                    if (item.answer === 'skip') {
+                        skipped++;
+                        statusType = 'skip';
+                        tagText = 'Skipped';
+                        tagCls = 'cmp-tag-skip';
+                        row.className = 'cmp-row';
+                    } else if (truth === 0) {
+                        borderline++;
+                        statusType = 'amb';
+                        tagText = 'Borderline';
+                        tagCls = 'cmp-tag-amb';
+                        row.className = 'cmp-row cmp-amb';
+                    } else {
+                        const userYes = (item.answer === 'yes' || item.answer === 'prob_yes');
+                        const agrees = (userYes && truth === 1) || (!userYes && truth === -1);
+                        if (agrees) {
+                            matched++;
+                            statusType = 'match';
+                            tagText = 'Matched';
+                            tagCls = 'cmp-tag-match';
+                            row.className = 'cmp-row cmp-match';
+                        } else {
+                            differed++;
+                            statusType = 'diff';
+                            tagText = 'Differed';
+                            tagCls = 'cmp-tag-diff';
+                            row.className = 'cmp-row cmp-diff';
+                            feedbackLines.push(`- Q: "${q.text}" | I answered: ${ANSWER_META[item.answer].label} | WorldWiz has: ${dataLabel}`);
+                        }
+                    }
 
-                if (!allRoots.asia || !allRoots.americasEurope || !allRoots.africa || !allRoots.misc) {
-                     throw new Error("Failed to parse all decision trees correctly. Check decision.txt for structure.");
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'cmp-q';
+                    qDiv.textContent = `${idx + 1}. ${item.text}`;
+
+                    const metaDiv = document.createElement('div');
+                    metaDiv.className = 'cmp-meta';
+
+                    const badge = document.createElement('span');
+                    badge.className = `cmp-tag ${tagCls}`;
+                    badge.textContent = tagText;
+                    metaDiv.appendChild(badge);
+
+                    const detail = document.createElement('span');
+                    const uLbl = ANSWER_META[item.answer].label;
+                    detail.textContent = item.answer === 'skip'
+                        ? `WorldWiz data: ${dataLabel}`
+                        : `You: ${uLbl} · WorldWiz: ${dataLabel}`;
+                    metaDiv.appendChild(detail);
+
+                    if (note) {
+                        const noteSpan = document.createElement('span');
+                        noteSpan.className = 'cmp-note';
+                        noteSpan.textContent = `(${note})`;
+                        metaDiv.appendChild(noteSpan);
+                    }
+
+                    row.appendChild(qDiv);
+                    row.appendChild(metaDiv);
+
+                    if (statusType === 'diff') diffRows.push(row);
+                    else otherRows.push(row);
+                });
+
+                diffRows.forEach(r => ui.compareList.appendChild(r));
+                otherRows.forEach(r => ui.compareList.appendChild(r));
+
+                const parts = [`${matched} matched`];
+                if (differed > 0) parts.push(`${differed} differed`);
+                if (borderline > 0) parts.push(`${borderline} borderline`);
+                if (skipped > 0) parts.push(`${skipped} skipped`);
+                ui.compareSummary.textContent = parts.join(' · ');
+
+                const subj = encodeURIComponent(`WorldWiz Data Feedback: ${c.name}`);
+                const body = encodeURIComponent(
+                    `Country: ${c.name}\nGuessed instead: ${lastGuessedIdx >= 0 ? countries[lastGuessedIdx].name : 'N/A'}\n\nDiffering clues:\n` +
+                    (feedbackLines.length ? feedbackLines.join('\n') : '(No strict mismatches — please describe what seemed off)')
+                );
+                ui.feedbackLink.href = `mailto:rakshann.t@gmail.com?subject=${subj}&body=${body}`;
+
+                showScreen('compare');
+            }
+
+            // --- Game Actions ---
+            function startGame() {
+                state = createInitialState();
+                currentQIdx = -1;
+                lastGuessedIdx = -1;
+                renderCurrentStep();
+            }
+
+            function submitAnswer(answer) {
+                if (currentQIdx < 0 || !state) return;
+                if (answer === 'skip' && !currentCanSkip) return;
+
+                const prevTop = getTopTwo(state.weights, state.excluded);
+                const q = questions[currentQIdx];
+                state.askedMask[currentQIdx] = 1;
+                state.lastCat = q.category;
+                state.turn++;
+                state.turnsSinceGuess++;
+                state.trail.push({ qi: currentQIdx, text: q.text, answer });
+
+                if (answer === 'skip') {
+                    state.skippedCount++;
+                    state.skipsByCat[q.category] = (state.skipsByCat[q.category] || 0) + 1;
+                    state.rethinking = false;
+                } else {
+                    state.answeredCount++;
+                    state.weights = updateWeights(state.weights, state.excluded, currentQIdx, answer);
+                    const nextTop = getTopTwo(state.weights, state.excluded);
+                    state.rethinking = (
+                        prevTop.p1 >= 0.45 &&
+                        (nextTop.i1 !== prevTop.i1 || nextTop.p1 < prevTop.p1 - 0.15)
+                    );
                 }
-                
-                showScreen('home');
-            } catch (error) {
-                console.error('Failed to load or parse tree data:', error);
-                elements.loadingText.textContent = `Error: ${error.message}`;
-                elements.loadingText.classList.add('text-danger');
-            }
-        }
 
-        window.addEventListener('load', initializeGame);
+                renderCurrentStep();
+            }
+
+            function continueGuessing() {
+                if (lastGuessedIdx < 0 || !state) return;
+                state.excluded[lastGuessedIdx] = 1;
+                state.weights[lastGuessedIdx] = 0;
+                let sum = 0;
+                for (let i = 0; i < C; i++) sum += state.weights[i];
+                if (sum > 0) {
+                    for (let i = 0; i < C; i++) state.weights[i] /= sum;
+                }
+                state.retries++;
+                state.turnsSinceGuess = 0;
+                state.rethinking = true;
+                renderCurrentStep();
+            }
+
+            // --- Wire Event Listeners ---
+            document.getElementById('start-btn').addEventListener('click', startGame);
+            document.getElementById('yes-btn').addEventListener('click', () => submitAnswer('yes'));
+            document.getElementById('no-btn').addEventListener('click', () => submitAnswer('no'));
+            document.getElementById('prob-yes-btn').addEventListener('click', () => submitAnswer('prob_yes'));
+            document.getElementById('prob-no-btn').addEventListener('click', () => submitAnswer('prob_no'));
+            document.getElementById('skip-btn').addEventListener('click', () => submitAnswer('skip'));
+            document.getElementById('game-restart-btn').addEventListener('click', () => showScreen('home'));
+            document.getElementById('result-restart-btn').addEventListener('click', startGame);
+            document.getElementById('wrong-restart-btn').addEventListener('click', startGame);
+
+            document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+                ui.confirmRow.style.display = 'none';
+                ui.wrongOptionsBox.style.display = 'none';
+                ui.celebrateBox.style.display = 'block';
+            });
+
+            document.getElementById('confirm-no-btn').addEventListener('click', () => {
+                ui.confirmRow.style.display = 'none';
+                ui.celebrateBox.style.display = 'none';
+                ui.wrongOptionsBox.style.display = 'block';
+            });
+
+            document.getElementById('keep-guessing-btn').addEventListener('click', continueGuessing);
+
+            document.getElementById('open-picker-btn').addEventListener('click', () => {
+                ui.pickerBox.style.display = 'block';
+                renderPickerList('');
+                ui.countrySearch.focus();
+            });
+
+            ui.countrySearch.addEventListener('input', () => {
+                renderPickerList(ui.countrySearch.value);
+            });
+
+            document.getElementById('compare-back-btn').addEventListener('click', () => showScreen('result'));
+            document.getElementById('compare-restart-btn').addEventListener('click', startGame);
+
+            ui.trailToggleBtn.addEventListener('click', () => {
+                const isOpen = ui.trailBox.classList.toggle('open');
+                ui.trailToggleBtn.textContent = isOpen ? 'Hide thought process' : 'See how I figured it out';
+            });
+
+            // Keyboard shortcuts (active silently while on Game screen)
+            document.addEventListener('keydown', (e) => {
+                if (!screens.game.classList.contains('active')) return;
+                if (document.activeElement && document.activeElement.id === 'country-search') return;
+                const key = e.key.toLowerCase();
+                if (key === 'y') { e.preventDefault(); submitAnswer('yes'); }
+                else if (key === 'n') { e.preventDefault(); submitAnswer('no'); }
+                else if (key === 'p') { e.preventDefault(); submitAnswer('prob_yes'); }
+                else if (key === 'o') { e.preventDefault(); submitAnswer('prob_no'); }
+                else if ((key === ' ' || key === '?') && currentCanSkip) { e.preventDefault(); submitAnswer('skip'); }
+            });
+        })();
     </script>
 </body>
 </html>
-
-
