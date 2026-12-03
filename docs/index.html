@@ -543,11 +543,12 @@
         .picker-item:hover { background: #f8fafc; }
 
         .picker-mini-flag {
-            width: 24px;
-            height: 17px;
-            object-fit: cover;
+            width: 26px;
+            height: 18px;
+            object-fit: contain;
+            background: #f8fafc;
             border-radius: 3px;
-            border: 1px solid rgba(15, 23, 42, 0.1);
+            border: 1px solid rgba(15, 23, 42, 0.08);
             flex-shrink: 0;
         }
 
@@ -644,6 +645,11 @@
 
         .compare-flag-wrap {
             flex-shrink: 0;
+            min-width: 62px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 4px;
             border-radius: 8px;
             background: #f8fafc;
@@ -652,9 +658,10 @@
 
         .compare-flag-img {
             display: block;
-            width: 54px;
-            height: 36px;
-            object-fit: cover;
+            max-width: 54px;
+            max-height: 36px;
+            width: auto;
+            height: auto;
             border-radius: 4px;
         }
 
@@ -845,7 +852,7 @@
                     <img id="reveal-flag-img" class="flag-img" alt="Country flag">
                     <span id="reveal-flag-fallback" class="flag-fallback"></span>
                 </div>
-                <div class="kicker">My Guess</div>
+                <div id="result-kicker" class="kicker">My Guess</div>
                 <h1 id="country-name" class="reveal-country"></h1>
                 <p id="country-region" class="reveal-region"></p>
                 <div id="reveal-stats" class="stats-pill"></div>
@@ -970,6 +977,7 @@
                 mustAnswerHint:      document.getElementById('must-answer-hint'),
                 revealFlagImg:       document.getElementById('reveal-flag-img'),
                 revealFlagFallback:  document.getElementById('reveal-flag-fallback'),
+                resultKicker:        document.getElementById('result-kicker'),
                 countryName:         document.getElementById('country-name'),
                 countryRegion:       document.getElementById('country-region'),
                 revealStats:         document.getElementById('reveal-stats'),
@@ -1016,6 +1024,51 @@
                 }
                 return '';
             });
+
+            const SEARCH_ALIASES = {
+                ae: 'uae emirates',
+                ag: 'antigua',
+                ba: 'bosnia herzegovina',
+                cd: 'drc dr congo zaire kinshasa',
+                cf: 'car',
+                cg: 'congo brazzaville roc',
+                ci: 'ivory coast cote divoire',
+                cv: 'cabo verde cape verde',
+                cz: 'czechia czech republic',
+                do: 'dr dominican',
+                fm: 'micronesia',
+                gb: 'uk britain great britain england scotland wales',
+                gm: 'gambia',
+                ir: 'persia',
+                kn: 'st kitts saint kitts',
+                kp: 'dprk north korea',
+                kr: 'rok south korea',
+                lc: 'st lucia saint lucia',
+                mk: 'macedonia',
+                mm: 'burma',
+                nl: 'holland dutch',
+                ps: 'palestine',
+                ru: 'russian federation',
+                sz: 'swaziland',
+                th: 'siam',
+                tl: 'timor leste east timor',
+                tr: 'turkiye turkey',
+                tt: 'trinidad tobago',
+                us: 'usa us america united states of america',
+                va: 'holy see vatican',
+                vc: 'st vincent saint vincent'
+            };
+
+            function normalizeSearch(str) {
+                return (str || '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase();
+            }
+
+            const searchIndex = countries.map((c, ci) =>
+                normalizeSearch(`${c.name} ${c.regionLabel} ${SEARCH_ALIASES[isoCodes[ci]] || ''}`)
+            );
 
             function flagUrl(ci, width) {
                 const iso = isoCodes[ci];
@@ -1233,10 +1286,14 @@
                 for (let k = 0; k < Q; k++) {
                     if (!s.askedMask[k] && k !== qi) avail.push(k);
                 }
+                const qBase = qi * C;
                 for (let i = 0; i < plausible.length; i++) {
                     const a = plausible[i];
+                    const va = mat[qBase + a];
+                    if (va === 0) continue;
                     for (let j = i + 1; j < plausible.length; j++) {
                         const b = plausible[j];
+                        if (va * mat[qBase + b] !== -1) continue;
                         let sep = false;
                         for (let k = 0; k < avail.length; k++) {
                             const base = avail[k] * C;
@@ -1284,7 +1341,7 @@
             function clueContextNote(q, c) {
                 const r = q.rule;
                 if (r.field === 'pop') {
-                    const pStr = c.pop >= 1 ? `~${c.pop.toFixed(1)}M` : `~${Math.round(c.pop * 1000).toLocaleString()}`;
+                    const pStr = c.pop >= 1 ? `~${c.pop.toFixed(1)}M` : `~${Math.round(c.pop * 1e6).toLocaleString()}`;
                     return `2026 est. pop: ${pStr}`;
                 }
                 if (r.field === 'area') return `Area: ${c.area.toLocaleString()} km²`;
@@ -1338,16 +1395,14 @@
                 return { pct, text, rethink: false };
             }
 
-            function renderCurrentStep(forcedQIdx) {
-                if (typeof forcedQIdx !== 'number' && shouldGuess(state)) {
+            function renderCurrentStep() {
+                if (shouldGuess(state)) {
                     const { i1 } = getTopTwo(state.weights, state.excluded);
                     renderResult(i1);
                     return;
                 }
 
-                const qi = (typeof forcedQIdx === 'number' && forcedQIdx >= 0)
-                    ? forcedQIdx
-                    : pickNextQuestion(state);
+                const qi = pickNextQuestion(state);
 
                 if (qi === -1) {
                     const { i1 } = getTopTwo(state.weights, state.excluded);
@@ -1385,8 +1440,11 @@
 
             function renderResult(countryIdx) {
                 lastGuessedIdx = countryIdx;
+                state.rethinking = false;
+                const wasResultActive = screens.result.classList.contains('active');
                 const c = countries[countryIdx];
-                bindFlagImg(ui.revealFlagImg, ui.revealFlagFallback, countryIdx, 160);
+                bindFlagImg(ui.revealFlagImg, ui.revealFlagFallback, countryIdx, 320);
+                ui.resultKicker.textContent = state.retries > 0 ? 'My Next Guess' : 'My Guess';
                 ui.countryName.textContent = c.name;
                 ui.countryRegion.textContent = c.regionLabel;
 
@@ -1439,21 +1497,31 @@
                     ui.trailBox.appendChild(row);
                 });
 
+                if (wasResultActive) {
+                    screens.result.classList.remove('active');
+                    void screens.result.offsetWidth;
+                }
                 showScreen('result');
             }
 
             function renderPickerList(query) {
-                const q = (query || '').trim().toLowerCase();
+                const q = normalizeSearch(query).trim();
                 ui.pickerList.innerHTML = '';
-                const matches = [];
+                const priority = [];
+                const rest = [];
                 for (let ci = 0; ci < C; ci++) {
-                    const c = countries[ci];
-                    if (!q || c.name.toLowerCase().includes(q) || c.regionLabel.toLowerCase().includes(q)) {
-                        matches.push(ci);
+                    if (!q) {
+                        priority.push(ci);
+                        continue;
                     }
+                    const hay = searchIndex[ci];
+                    if (!hay.includes(q)) continue;
+                    const atWordStart = hay.startsWith(q) || hay.includes(' ' + q) || hay.includes('(' + q) || hay.includes('-' + q);
+                    if (atWordStart) priority.push(ci);
+                    else rest.push(ci);
                 }
-                const capped = matches.slice(0, 40);
-                if (capped.length === 0) {
+                const matches = priority.concat(rest);
+                if (matches.length === 0) {
                     const empty = document.createElement('div');
                     empty.style.padding = '12px';
                     empty.style.fontSize = '0.84rem';
@@ -1462,14 +1530,17 @@
                     ui.pickerList.appendChild(empty);
                     return;
                 }
-                capped.forEach(ci => {
+                const frag = document.createDocumentFragment();
+                matches.forEach(ci => {
                     const c = countries[ci];
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'picker-item';
                     const img = document.createElement('img');
                     img.className = 'picker-mini-flag';
-                    img.src = flagUrl(ci, 40);
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    img.src = flagUrl(ci, 80);
                     img.alt = '';
                     img.onerror = function () { img.style.display = 'none'; };
                     const nameSpan = document.createElement('span');
@@ -1482,13 +1553,14 @@
                     btn.appendChild(nameSpan);
                     btn.appendChild(regSpan);
                     btn.addEventListener('click', () => renderCompare(ci));
-                    ui.pickerList.appendChild(btn);
+                    frag.appendChild(btn);
                 });
+                ui.pickerList.appendChild(frag);
             }
 
             function renderCompare(actualIdx) {
                 const c = countries[actualIdx];
-                bindFlagImg(ui.compareFlagImg, ui.compareFlagFallback, actualIdx, 80);
+                bindFlagImg(ui.compareFlagImg, ui.compareFlagFallback, actualIdx, 160);
                 ui.compareTitle.textContent = c.name;
                 ui.compareList.innerHTML = '';
 
@@ -1649,7 +1721,7 @@
             document.getElementById('prob-yes-btn').addEventListener('click', () => submitAnswer('prob_yes'));
             document.getElementById('prob-no-btn').addEventListener('click', () => submitAnswer('prob_no'));
             document.getElementById('skip-btn').addEventListener('click', () => submitAnswer('skip'));
-            document.getElementById('game-restart-btn').addEventListener('click', () => showScreen('home'));
+            document.getElementById('game-restart-btn').addEventListener('click', startGame);
             document.getElementById('result-restart-btn').addEventListener('click', startGame);
             document.getElementById('wrong-restart-btn').addEventListener('click', startGame);
 
@@ -1688,13 +1760,19 @@
             // Keyboard shortcuts (active silently while on Game screen)
             document.addEventListener('keydown', (e) => {
                 if (!screens.game.classList.contains('active')) return;
-                if (document.activeElement && document.activeElement.id === 'country-search') return;
+                if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
                 const key = e.key.toLowerCase();
                 if (key === 'y') { e.preventDefault(); submitAnswer('yes'); }
                 else if (key === 'n') { e.preventDefault(); submitAnswer('no'); }
                 else if (key === 'p') { e.preventDefault(); submitAnswer('prob_yes'); }
                 else if (key === 'o') { e.preventDefault(); submitAnswer('prob_no'); }
-                else if ((key === ' ' || key === '?') && currentCanSkip) { e.preventDefault(); submitAnswer('skip'); }
+                else if (key === '?' && currentCanSkip) { e.preventDefault(); submitAnswer('skip'); }
+                else if (key === ' ' && currentCanSkip) {
+                    const active = document.activeElement;
+                    if (active && active.matches && active.matches('button:focus-visible, a:focus-visible, input, textarea, select')) return;
+                    e.preventDefault();
+                    submitAnswer('skip');
+                }
             });
         })();
     </script>
